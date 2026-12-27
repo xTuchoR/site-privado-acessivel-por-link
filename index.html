@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rastreador de Meditações do GTA 6</title>
-<meta name="claude:search" content="Rastreador em português das dez meditações do GTA 6. A pessoa marca cada sessão de Jason e de Lucia, vê o percentual até o troféu Positive Mental Attitude e explora um mapa interativo de Leonida com pinos numerados. Tema noturno em azul escuro, rosa e roxo. Também é um checklist de colecionáveis e guia de troféu feito por fã.">
+<meta name="claude:search" content="Rastreador em português do GTA 6 com duas coleções: as dez meditações e mais de duzentos carros e motos únicos (Standout Vehicles). A pessoa marca o que já fez, vê o percentual e explora um mapa interativo de Leonida com pinos, grupos e zoom. Tema noturno em azul escuro, rosa e roxo. Também é um checklist de colecionáveis e guia de troféu feito por fã.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
@@ -25,26 +25,24 @@
     <g fill="#ff5fae" opacity=".55"><path d="M60 346h120v2H60zM330 362h190v2H330zM700 350h140v2H700zM940 372h170v2H940zM180 390h110v2H180zM620 392h150v2H620z"/></g>
     <g fill="#06071a"><path d="M1128 420c8-90 4-170-18-236l12-4c24 70 32 150 30 240z"/><path d="M1114 184c-34-34-76-30-98 4 34-14 66-14 98-4zm0 0c-46-6-78 20-80 60 22-30 48-48 80-60zm2-2c-14-44-50-62-86-46 36 4 62 18 86 46zm2 0c10-46 46-64 82-44-34 2-60 16-82 44zm2 2c44-12 78 8 84 48-24-28-50-42-84-48zm-4 0c-22 30-24 60-6 88 2-34 4-60 6-88z"/></g>
   </svg>
+  <nav class="colecoes" id="colecoes" aria-label="Coleções"></nav>
   <div class="topo">
     <div class="lua">
-      <svg viewBox="0 0 200 200" role="progressbar" id="anel" aria-label="Progresso até o troféu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 200 200" role="progressbar" id="anel" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <circle cx="100" cy="100" r="80" fill="#f3ecff"/>
         <g fill="#d9cdf2"><circle cx="66" cy="62" r="13"/><circle cx="142" cy="78" r="9"/><circle cx="126" cy="46" r="6"/></g>
         <clipPath id="disco"><circle cx="100" cy="100" r="80"/></clipPath>
-        <g clip-path="url(#disco)" fill="#1a1140"><path d="M10 172h180v30H10z"/><circle cx="100" cy="117" r="9"/><path d="M95 124h10v5c10 1 15 6 18 14l14 17-5 4-17-14 1 8c18 0 34 4 36 9 0 6-20 7-52 7s-52-1-52-7c2-5 18-9 36-9l1-8-17 14-5-4 14-17c3-8 8-13 18-14z"/></g>
+        <g class="fig-carro" clip-path="url(#disco)" fill="#1a1140"><path d="M10 168h180v40H10z"/><path d="M36 156c-2-14 4-20 20-22l14-2c10-12 20-17 34-17 16 0 27 6 38 18l14 3c12 3 14 10 12 20z"/><path fill="#f3ecff" d="M80 132c7-7 13-10 22-10v10zm28-10c10 0 17 3 24 10h-24z"/><circle cx="66" cy="157" r="12"/><circle cx="140" cy="157" r="12"/><g fill="#f3ecff"><circle cx="66" cy="157" r="5"/><circle cx="140" cy="157" r="5"/></g></g>
+        <g class="fig-medita" clip-path="url(#disco)" fill="#1a1140"><path d="M10 172h180v30H10z"/><circle cx="100" cy="117" r="9"/><path d="M95 124h10v5c10 1 15 6 18 14l14 17-5 4-17-14 1 8c18 0 34 4 36 9 0 6-20 7-52 7s-52-1-52-7c2-5 18-9 36-9l1-8-17 14-5-4 14-17c3-8 8-13 18-14z"/></g>
         <circle class="trilho" cx="100" cy="100" r="91"/>
         <circle class="arco" id="arco" cx="100" cy="100" r="91" pathLength="100"/>
       </svg>
       <p class="pct" id="pct" aria-hidden="true">0%</p>
     </div>
     <div class="resumo">
-      <h1>Rastreador de Meditações do GTA 6</h1>
-      <p class="sub"><b id="sessoes">0 de 17</b> sessões até o troféu Positive Mental Attitude</p>
-      <div class="barras">
-        <div class="barra"><span>Jason</span><b id="n-jason"></b><i><i id="b-jason"></i></i></div>
-        <div class="barra"><span>Lucia</span><b id="n-lucia"></b><i><i id="b-lucia"></i></i></div>
-        <div class="barra larga"><span>Contador do jogo</span><b id="n-jogo"></b><i><i id="b-jogo"></i><em id="marca-meta"></em></i><small id="t-meta"></small></div>
-      </div>
+      <h1 id="titulo">Rastreador de Meditações do GTA 6</h1>
+      <p class="sub"><b id="sessoes"></b> <span id="sub-texto"></span></p>
+      <div class="barras" id="barras"></div>
     </div>
   </div>
 </header>
@@ -59,10 +57,10 @@
     </div>
     <label class="busca"><span class="sr">Buscar por nome ou região</span><input type="search" id="busca" placeholder="Buscar por nome ou região" autocomplete="off"></label>
   </div>
-  <div class="filtros" id="filtros" role="group" aria-label="Filtros"></div>
+  <div id="filtros"></div>
   <p class="contagem" id="contagem" role="status"></p>
 
-  <section id="sec-lista" aria-label="Lista de meditações"></section>
+  <section id="sec-lista" aria-label="Lista"><button type="button" id="ver-mais" hidden></button></section>
 
   <section id="sec-mapa" aria-label="Mapa grande de Leonida" hidden>
     <div class="moldura" id="moldura">
@@ -89,9 +87,9 @@
     </div>
     <div class="legenda" aria-label="Legenda">
       <span><i class="pino pendente"></i>Pendente</span>
-      <span><i class="pino parcial"></i>Parcial</span>
+      <span class="so-meditacao"><i class="pino parcial"></i>Parcial</span>
       <span><i class="pino completo"></i>Completo</span>
-      <span><i class="pino perdida"></i>Perdida</span>
+      <span class="so-meditacao"><i class="pino perdida"></i>Perdida</span>
       <span id="aviso-mapa">Mapa simplificado, porque a imagem não foi encontrada.</span>
       <span id="credito" hidden></span>
     </div>
@@ -110,7 +108,7 @@
 <div class="avisos"><p id="salvo" role="status"></p><p id="toast" role="status"></p></div>
 
 <dialog id="d-reiniciar" aria-labelledby="t-r"><h2 id="t-r">Reiniciar progresso?</h2>
-  <p>Todas as marcações serão apagadas deste navegador. Se quiser guardar uma cópia, exporte antes.</p>
+  <p>Todas as marcações de <span id="nome-reiniciar"></span> serão apagadas deste navegador. Se quiser guardar uma cópia, exporte antes.</p>
   <div class="acoes"><button type="button" data-fechar>Cancelar</button><button type="button" class="forte" id="ok-reiniciar">Apagar tudo</button></div></dialog>
 
 <dialog id="d-exportar" aria-labelledby="t-e"><h2 id="t-e">Exportar progresso</h2>
@@ -128,6 +126,8 @@
 
 <noscript>Este site precisa de JavaScript para funcionar.</noscript>
 <script src="data.js"></script>
+<script src="data-veiculos.js"></script>
+<script src="colecoes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

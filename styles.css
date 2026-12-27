@@ -28,11 +28,16 @@ h1{font-size:clamp(28px,4.4vw,48px);max-width:16em;text-wrap:balance}
 .barras{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
 .barra{display:grid;grid-template-columns:1fr auto;gap:6px}
 .barra.larga{grid-column:1/-1}
-.barra>i,.barra small{grid-column:1/-1}
+.barra>i{grid-column:1/-1}
 .barra>i{position:relative;height:10px;border-radius:9px;background:#3b2b75}
 .barra>i>i{display:block;height:100%;width:0;border-radius:9px;background:var(--rosa);transition:width .4s}
 .barra em{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:#fff}
-.barra small{font-size:14px;color:var(--suave)}
+
+.barras>small{grid-column:1/-1;font-size:14px;color:var(--suave);margin-top:-8px}
+.colecoes{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 0;display:flex;gap:8px}
+.colecoes button{background:#080a1ccc;border-color:var(--roxo)}
+.colecoes button[aria-pressed=true]{background:#fff;border-color:#fff}
+#anel[data-figura=carro] .fig-medita,#anel[data-figura=medita] .fig-carro{display:none}
 
 /* Comandos */
 main,footer{max-width:1240px;margin:auto;padding:24px max(4vw,16px)}
@@ -50,8 +55,9 @@ input[type=search],textarea,input[type=file]{width:100%;min-height:52px;padding:
 .contagem{margin:12px 0 16px;color:var(--suave)}
 
 /* Lista */
-#sec-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:var(--card);border:1.5px solid transparent}
+.card{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .card.completo{border-color:var(--rosa)}
 .card.parcial{border-color:var(--roxo)}
 .card>img,.painel>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
@@ -76,6 +82,11 @@ h3{font-size:22px}
 .pino.perdida{border-style:dashed;border-color:var(--suave);background:#4b4d6a}
 .pino.bloqueado{border-style:dotted}
 
+.pino svg{width:24px;fill:currentColor}
+.pino.grupo{border-color:var(--roxo);border-radius:14px}
+.pino.grupo.completo{border-color:#fff}
+#ver-mais{display:block;margin:20px auto 0}
+
 /* Mapa */
 .moldura{position:relative;height:clamp(440px,74vh,820px);border-radius:20px;overflow:hidden;background:#0b1130}
 .com-imagem{background:#2d90b4}
@@ -84,7 +95,7 @@ h3{font-size:22px}
 .janela:focus-visible{outline-offset:-5px;border-radius:20px}
 .janela.arrastando{cursor:grabbing}
 .mundo{position:absolute;left:0;top:0;will-change:transform}
-.mundo svg,.mundo img{position:absolute;inset:0;width:100%;height:100%}
+.mundo>svg,.mundo>img{position:absolute;inset:0;width:100%;height:100%}
 .rotulo{position:absolute;transform:translate(-50%,-50%);font-size:15px;font-weight:700;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #080a1c,0 0 4px #080a1c,0 0 8px #080a1c}
 #pinos .pino{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #06071a}
 #pinos .pino.ativo{outline:3px solid var(--rosa);outline-offset:4px;z-index:2}
@@ -129,6 +140,7 @@ textarea{font-family:ui-monospace,Consolas,monospace;font-size:16px;resize:verti
   .busca{max-width:none}
   .moldura{height:clamp(440px,68vh,640px)}
   #pinos .pino{width:36px;height:36px;font-size:15px}
+  #pinos .pino svg{width:20px}
   .painel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62%;padding:16px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

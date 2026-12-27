@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rastreador de Meditações do GTA 6</title>
+<meta name="claude:search" content="Rastreador em português das dez meditações do GTA 6. A pessoa marca cada sessão de Jason e de Lucia, vê o percentual até o troféu Positive Mental Attitude e explora um mapa interativo de Leonida com pinos numerados. Tema noturno em azul escuro, rosa e roxo. Também é um checklist de colecionáveis e guia de troféu feito por fã.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Righteous&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <svg class="cena" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080a1c"/><stop offset="1" stop-color="#34205f"/></linearGradient>
+      <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1c56"/><stop offset="1" stop-color="#080a1c"/></linearGradient>
+    </defs>
+    <path fill="url(#ceu)" d="M0 0h1200v330H0z"/>
+    <g fill="#fff" opacity=".6"><circle cx="90" cy="60" r="1.5"/><circle cx="260" cy="110" r="1.2"/><circle cx="430" cy="40" r="1.6"/><circle cx="610" cy="90" r="1.2"/><circle cx="760" cy="36" r="1.5"/><circle cx="930" cy="80" r="1.3"/><circle cx="1110" cy="46" r="1.6"/><circle cx="1020" cy="150" r="1.2"/></g>
+    <path fill="#271a52" d="M0 330v-60h50v-40h44v26h36v-70h40v50h52v-24h38v62h60v-92h34v-22h10v22h30v70h54v-34h46v40h70v-66h42v50h58v-96h44v-20h8v20h22v84h56v-40h48v54h64v-72h40v36h52v-84h38v70h62v-30h54v66z"/>
+    <path fill="#160f36" d="M0 330v-34h80v-30h48v22h70v-46h44v40h96v-24h60v34h110v-52h48v36h92v-22h70v30h84v-48h50v34h96v-26h62v28h90v-40h50v68z"/>
+    <path fill="url(#mar)" d="M0 330h1200v90H0z"/>
+    <g fill="#ff5fae" opacity=".55"><path d="M60 346h120v2H60zM330 362h190v2H330zM700 350h140v2H700zM940 372h170v2H940zM180 390h110v2H180zM620 392h150v2H620z"/></g>
+    <g fill="#06071a"><path d="M1128 420c8-90 4-170-18-236l12-4c24 70 32 150 30 240z"/><path d="M1114 184c-34-34-76-30-98 4 34-14 66-14 98-4zm0 0c-46-6-78 20-80 60 22-30 48-48 80-60zm2-2c-14-44-50-62-86-46 36 4 62 18 86 46zm2 0c10-46 46-64 82-44-34 2-60 16-82 44zm2 2c44-12 78 8 84 48-24-28-50-42-84-48zm-4 0c-22 30-24 60-6 88 2-34 4-60 6-88z"/></g>
+  </svg>
+  <div class="topo">
+    <div class="lua">
+      <svg viewBox="0 0 200 200" role="progressbar" id="anel" aria-label="Progresso até o troféu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <circle cx="100" cy="100" r="80" fill="#f3ecff"/>
+        <g fill="#d9cdf2"><circle cx="66" cy="62" r="13"/><circle cx="142" cy="78" r="9"/><circle cx="126" cy="46" r="6"/></g>
+        <clipPath id="disco"><circle cx="100" cy="100" r="80"/></clipPath>
+        <g clip-path="url(#disco)" fill="#1a1140"><path d="M10 172h180v30H10z"/><circle cx="100" cy="117" r="9"/><path d="M95 124h10v5c10 1 15 6 18 14l14 17-5 4-17-14 1 8c18 0 34 4 36 9 0 6-20 7-52 7s-52-1-52-7c2-5 18-9 36-9l1-8-17 14-5-4 14-17c3-8 8-13 18-14z"/></g>
+        <circle class="trilho" cx="100" cy="100" r="91"/>
+        <circle class="arco" id="arco" cx="100" cy="100" r="91" pathLength="100"/>
+      </svg>
+      <p class="pct" id="pct" aria-hidden="true">0%</p>
+    </div>
+    <div class="resumo">
+      <h1>Rastreador de Meditações do GTA 6</h1>
+      <p class="sub"><b id="sessoes">0 de 17</b> sessões até o troféu Positive Mental Attitude</p>
+      <div class="barras">
+        <div class="barra"><span>Jason</span><b id="n-jason"></b><i><i id="b-jason"></i></i></div>
+        <div class="barra"><span>Lucia</span><b id="n-lucia"></b><i><i id="b-lucia"></i></i></div>
+        <div class="barra larga"><span>Contador do jogo</span><b id="n-jogo"></b><i><i id="b-jogo"></i><em id="marca-meta"></em></i><small id="t-meta"></small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="trofeu" id="trofeu" hidden>Troféu Positive Mental Attitude concluído</p>
+
+  <div class="comandos">
+    <div class="abas" role="group" aria-label="Visualização">
+      <button type="button" id="ver-lista" data-ver="lista">Lista</button>
+      <button type="button" id="ver-mapa" data-ver="mapa">Mapa grande</button>
+    </div>
+    <label class="busca"><span class="sr">Buscar por nome ou região</span><input type="search" id="busca" placeholder="Buscar por nome ou região" autocomplete="off"></label>
+  </div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtros"></div>
+  <p class="contagem" id="contagem" role="status"></p>
+
+  <section id="sec-lista" aria-label="Lista de meditações"></section>
+
+  <section id="sec-mapa" aria-label="Mapa grande de Leonida" hidden>
+    <div class="moldura" id="moldura">
+      <div class="janela" id="janela" tabindex="0" role="group" aria-label="Mapa de Leonida. Use as setas para mover e as teclas mais e menos para o zoom.">
+        <div class="mundo" id="mundo">
+          <svg id="mapa-desenho" viewBox="0 0 1200 1673" preserveAspectRatio="none" aria-hidden="true">
+            <defs><pattern id="grade" width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0V75" fill="none" stroke="#8d7bff" stroke-opacity=".16"/></pattern></defs>
+            <path fill="#0b1130" d="M0 0h1200v1673H0z"/>
+            <path fill="#2b2059" stroke="#b18cff" stroke-width="2" d="M565 1615 560 1609 528 1607 502 1617 490 1617 463 1609 452 1618 444 1621 430 1620 429 1623 440 1633 463 1624 477 1624 498 1636 510 1636 524 1631 544 1632 546 1622 564 1621zM509 1573 514 1586 525 1590 531 1589 542 1578 533 1569 515 1569zM211 1500 166 1565 167 1575 192 1575 205 1552 213 1545zM307 1476 290 1470 283 1471 246 1511 239 1526 239 1538 232 1552 232 1563 227 1575 208 1601 211 1609 227 1612 234 1619 244 1621 246 1617 264 1618 318 1606 344 1590 363 1588 363 1583 349 1575 339 1574 339 1562 343 1556 342 1537 332 1517 332 1505 327 1503zM769 1421 740 1413 738 1421 731 1428 731 1444 727 1451 707 1470 699 1486 690 1493 679 1517 636 1551 629 1562 614 1575 641 1574 680 1549 706 1527 717 1512 724 1493 763 1457zM521 1344 511 1348 508 1365 531 1364 523 1359zM627 1331 608 1351 609 1356 617 1358 629 1338zM859 1300 854 1302 840 1330 831 1340 813 1343 811 1337 806 1337 806 1343 811 1346 811 1371 798 1383 778 1387 777 1415 792 1416 801 1407 808 1390 851 1335 859 1314zM453 1289 453 1312 461 1323 482 1327 479 1311 475 1308 461 1308 460 1296zM1058 1044 1053 1048 1052 1058 1040 1058 1025 1028 981 1030 973 1038 970 1069 943 1064 924 1076 908 1079 890 1089 890 1110 914 1134 921 1147 921 1160 903 1184 905 1198 912 1197 942 1162 950 1124 954 1119 950 1095 957 1092 963 1072 976 1071 984 1075 1002 1068 1022 1068 1029 1074 1029 1086 1023 1092 984 1109 980 1115 968 1120 969 1128 975 1134 1007 1135 1064 1085 1065 1081 1060 1075 1061 1052zM1078 1022 1075 1032 1079 1034 1081 1042 1084 1034 1099 1034 1105 1038 1105 1050 1092 1056 1102 1076 1103 1085 1117 1085 1131 1090 1154 1044 1146 1041 1120 1019 1109 1019 1106 1015zM955 1019 920 1002 918 1016 911 1029 910 1047 914 1048 950 1028zM1089 991 1079 975 1041 947 1026 947 1024 961 1019 967 1006 967 977 955 963 953 959 955 955 969 948 975 953 985 974 996 1013 1007 1067 998zM1052 927 1052 920 1047 916 1043 916 1040 922 1008 918 1014 925 1030 930zM1037 865 1025 862 1007 874 1000 882 1002 892 1013 896 1032 884 1039 876zM108 826 101 833 98 883 107 901 119 957 139 988 174 992 193 976 193 961 184 948 177 962 163 962 157 971 145 971 129 954 130 896 126 900 113 899 112 882 116 879 116 871 106 859 106 842 116 826zM1040 793 1029 790 1014 796 1001 796 998 788 992 785 987 791 986 804 952 809 948 812 948 818 952 820 993 815 996 824 1004 826 1007 806 1036 802zM153 732 148 730 146 724 145 727 135 728 122 741 129 741 137 735 152 736zM43 654 36 660 32 673 43 691 51 725 62 728 60 712 55 704 55 685 47 675 48 654zM1045 617 1038 626 1036 638 1001 635 1011 641 1011 653 994 655 978 666 963 681 962 700 967 708 980 714 1017 714 1018 727 1007 738 1043 744 1047 760 1052 765 1057 764 1058 756 1080 757 1081 788 1073 796 1069 817 1058 830 1058 840 1065 851 1063 878 1066 892 1078 902 1079 910 1083 913 1084 939 1095 952 1095 958 1115 969 1127 969 1128 980 1153 1007 1156 968 1153 955 1152 901 1160 828 1150 721 1126 704 1094 663 1088 648 1078 660 1068 663 1064 668 1064 696 1054 698 1053 710 1030 711 1029 698 1039 681 1031 671 1017 670 1012 658 1012 646 1026 645 1040 659 1043 658 1044 649 1055 648 1056 621zM97 561 99 583 106 590 114 592 114 586 104 574 104 566zM53 551 56 580 59 581 54 644 57 644 59 637 69 627 71 607 63 589 66 570 60 566 57 553zM157 505 156 515 164 527 181 536 191 536 198 531 199 522 193 509 171 497zM320 434 317 430 303 430 301 417 279 407 263 405 256 409 229 409 201 422 186 438 174 438 173 433 166 435 162 439 161 452 139 454 134 463 125 467 124 485 143 471 176 467 200 485 229 487 237 482 242 471 252 471 265 460 279 460 283 463 293 443 306 443 310 450zM228 377 185 384 219 389 226 384zM1006 307 1004 314 994 314 1001 317 1001 332 990 356 983 389 972 396 972 405 966 410 966 417 983 415 997 359 1009 332 1017 326zM312 268 306 283 306 305 292 336 253 372 256 378 296 379 307 384 318 381 332 368 333 358 344 344 344 339 329 339 322 332 321 293 315 283zM427 114 396 130 408 143 423 144 419 168 407 168 404 153 399 153 363 173 364 181 371 178 386 180 386 192 379 196 374 224 380 223 384 215 390 214 402 204 412 204 417 190 429 190 433 200 450 202 451 220 459 221 466 217 466 207 471 205 471 193 451 176 451 155 434 152 435 139 425 132zM745 37 701 49 672 48 665 75 678 75 683 79 683 96 679 100 662 101 661 110 649 110 645 106 632 114 631 125 593 121 578 113 574 117 554 117 540 127 539 142 528 146 528 157 522 165 521 204 512 207 511 215 496 217 489 214 483 235 473 241 444 243 433 256 421 261 405 274 386 296 385 318 375 334 374 376 363 386 363 397 345 412 340 428 342 451 357 453 358 467 345 468 330 505 301 528 289 547 268 570 251 572 249 564 247 577 224 582 214 588 204 612 207 627 220 649 231 655 242 649 246 638 254 630 252 614 263 610 269 597 276 595 277 588 290 588 291 593 300 586 315 588 315 601 307 605 320 613 317 634 301 643 273 679 251 695 242 709 205 741 227 741 239 749 240 762 259 793 261 827 277 840 319 855 318 868 274 865 268 870 249 870 248 853 244 852 235 863 237 884 233 889 245 899 246 912 271 943 284 952 295 953 302 962 311 962 320 970 331 973 333 1003 305 999 274 981 258 980 253 972 237 990 238 996 245 1000 258 1001 289 1014 291 1024 300 1030 312 1047 315 1074 309 1099 318 1109 327 1113 336 1125 336 1139 329 1144 330 1160 323 1164 325 1173 340 1181 358 1183 393 1203 402 1204 405 1211 432 1232 448 1232 449 1240 455 1241 472 1263 480 1264 478 1279 481 1282 489 1275 487 1258 493 1252 516 1252 516 1273 505 1274 502 1278 518 1277 518 1260 539 1243 539 1239 525 1235 525 1223 530 1218 543 1218 554 1234 569 1234 577 1239 576 1253 565 1258 574 1266 577 1275 582 1275 588 1262 603 1263 604 1289 622 1289 627 1297 628 1283 615 1283 612 1275 605 1272 605 1260 609 1254 598 1253 598 1239 613 1229 628 1231 634 1276 643 1277 643 1288 649 1298 662 1302 662 1314 659 1317 644 1318 645 1338 654 1353 654 1365 647 1373 637 1373 632 1378 636 1402 631 1405 615 1405 605 1395 591 1391 591 1379 585 1377 587 1359 584 1357 572 1362 570 1381 557 1381 551 1376 551 1391 556 1398 558 1384 571 1385 572 1413 586 1427 620 1427 624 1432 636 1433 640 1432 648 1413 647 1399 664 1398 665 1402 668 1401 668 1398 658 1397 659 1379 673 1377 674 1387 686 1384 698 1363 709 1359 709 1354 715 1349 712 1331 716 1317 764 1319 770 1316 815 1313 819 1303 807 1302 809 1276 826 1277 822 1300 833 1294 838 1286 838 1267 858 1268 859 1278 864 1281 877 1263 875 1253 871 1254 866 1263 853 1263 850 1237 876 1210 889 1210 892 1218 901 1206 887 1206 885 1199 879 1199 861 1215 828 1214 823 1202 808 1190 806 1171 826 1170 827 1178 838 1186 838 1190 852 1187 831 1155 831 1143 840 1137 856 1135 856 1125 863 1121 863 1093 869 1076 883 1066 887 1058 885 1032 888 1017 895 1016 902 1010 902 985 907 981 907 976 918 974 924 969 924 956 940 925 934 930 922 930 919 927 917 901 932 890 934 877 950 878 964 909 993 915 987 901 987 888 977 873 957 868 947 876 935 876 928 870 928 850 918 843 919 822 915 810 915 788 920 782 920 772 929 752 947 740 980 738 951 735 947 702 938 699 938 687 953 675 955 663 965 648 962 628 979 624 977 606 988 599 988 586 979 581 975 571 969 538 983 538 991 560 1003 568 1018 591 1022 609 1041 600 1021 569 994 503 979 453 981 437 962 437 962 419 944 419 939 398 939 379 946 365 944 353 930 344 904 339 899 314 888 312 885 301 867 283 867 271 873 265 874 258 867 248 858 214 853 204 844 198 842 181 843 155 849 128 837 127 836 117 824 115 819 111 799 113 776 98 773 99 765 124 737 123 735 101 714 94 704 86 704 74 713 65 716 55 732 46 751 46 765 66 776 62 777 57zM538 26 523 24 507 35 476 48 459 73 445 85 432 107 452 90 470 90 471 70 485 50 509 39 522 29z"/>
+            <path fill="url(#grade)" d="M0 0h1200v1673H0z"/>
+          </svg>
+          <img id="mapa-imagem" alt="" hidden draggable="false">
+          <div id="rotulos" aria-hidden="true"></div>
+          <div id="pinos"></div>
+        </div>
+      </div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="mais" aria-label="Aumentar zoom">+</button>
+        <button type="button" id="menos" aria-label="Diminuir zoom">−</button>
+        <button type="button" id="centro" aria-label="Ver o mapa inteiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+      <output class="coord" id="coord" hidden>Clique no mapa para ver x e y</output>
+      <aside class="painel" id="painel" aria-labelledby="painel-titulo" hidden></aside>
+    </div>
+    <div class="legenda" aria-label="Legenda">
+      <span><i class="pino pendente"></i>Pendente</span>
+      <span><i class="pino parcial"></i>Parcial</span>
+      <span><i class="pino completo"></i>Completo</span>
+      <span><i class="pino perdida"></i>Perdida</span>
+      <span id="aviso-mapa">Mapa simplificado, porque a imagem não foi encontrada.</span>
+      <span id="credito" hidden></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <button type="button" id="exportar">Exportar progresso</button>
+    <button type="button" id="importar">Importar progresso</button>
+    <button type="button" id="reiniciar">Reiniciar progresso</button>
+  </div>
+  <p>O progresso fica salvo só neste navegador. Para levar a outro aparelho, exporte aqui e importe lá. Projeto de fã, sem vínculo com a Rockstar Games.</p>
+</footer>
+
+<div class="avisos"><p id="salvo" role="status"></p><p id="toast" role="status"></p></div>
+
+<dialog id="d-reiniciar" aria-labelledby="t-r"><h2 id="t-r">Reiniciar progresso?</h2>
+  <p>Todas as marcações serão apagadas deste navegador. Se quiser guardar uma cópia, exporte antes.</p>
+  <div class="acoes"><button type="button" data-fechar>Cancelar</button><button type="button" class="forte" id="ok-reiniciar">Apagar tudo</button></div></dialog>
+
+<dialog id="d-exportar" aria-labelledby="t-e"><h2 id="t-e">Exportar progresso</h2>
+  <label for="json-saida">Baixe o arquivo ou copie o texto abaixo.</label>
+  <textarea id="json-saida" rows="8" readonly spellcheck="false"></textarea>
+  <p class="erro" id="msg-exportar" role="status"></p>
+  <div class="acoes"><button type="button" data-fechar>Fechar</button><button type="button" id="copiar">Copiar</button><button type="button" class="forte" id="baixar">Baixar arquivo JSON</button></div></dialog>
+
+<dialog id="d-importar" aria-labelledby="t-i"><h2 id="t-i">Importar progresso</h2>
+  <p>O conteúdo importado substitui o progresso atual.</p>
+  <label for="arquivo">Arquivo JSON</label><input type="file" id="arquivo" accept=".json,application/json">
+  <label for="json-entrada">Ou cole o texto exportado</label><textarea id="json-entrada" rows="6" spellcheck="false"></textarea>
+  <p class="erro" id="msg-importar" role="alert"></p>
+  <div class="acoes"><button type="button" data-fechar>Cancelar</button><button type="button" class="forte" id="ok-importar">Substituir progresso</button></div></dialog>
+
+<noscript>Este site precisa de JavaScript para funcionar.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

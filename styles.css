@@ -34,7 +34,7 @@ h1{font-size:clamp(28px,4.4vw,48px);max-width:16em;text-wrap:balance}
 .barra em{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:#fff}
 
 .barras>small{grid-column:1/-1;font-size:14px;color:var(--suave);margin-top:-8px}
-.colecoes{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 0;display:flex;gap:8px}
+.colecoes{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:8px}
 .colecoes button{background:#080a1ccc;border-color:var(--roxo)}
 .colecoes button[aria-pressed=true]{background:#fff;border-color:#fff}
 #anel[data-figura=carro] .fig-medita,#anel[data-figura=medita] .fig-carro{display:none}
@@ -112,6 +112,9 @@ h3{font-size:22px}
 .legenda #credito{display:block}
 .legenda a{color:inherit}
 .legenda .pino{width:20px;height:20px;border-width:2px}
+
+.marco{position:absolute;transform:translate(-50%,calc(-100% - 9px));padding:4px 10px;border-radius:8px;background:#fff;color:var(--escuro);font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 2px #06071a}
+.marco::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
 
 /* Rodapé, avisos e janelas */
 footer{padding-bottom:48px}

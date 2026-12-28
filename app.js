@@ -223,7 +223,7 @@ function centralizar(pt) {
 }
 function iniciarMapa() { // primeira abertura: preenche a tela, centrado em Leonida
   if (!janela.clientWidth) return;
-  if (!zoom) { zoom = limite(janela.clientWidth / inteiro(), 1, 2.3) * (janela.clientWidth < 600 ? 1.5 : 1); centralizar({ x: 50, y: 28 }); }
+  if (!zoom) { zoom = limite(janela.clientWidth / inteiro(), 1, 2.3) * (janela.clientWidth < 600 ? 1.5 : 1); centralizar(col.centro || { x: 50, y: 28 }); }
   else posicionar();
 }
 new ResizeObserver(iniciarMapa).observe(janela);
@@ -423,6 +423,12 @@ function abrir(c, visao) {
     col = c; zoom = 0; $("busca").value = "";
     $("titulo").textContent = c.titulo;
     $("anel").dataset.figura = c.figura;
+    // Pontos de referência da coleção, como o local de entrega do Randy.
+    $("marcos").replaceChildren(...(c.marcos || []).map(k => {
+      const s = el("span", { className: "marco", textContent: k.nome });
+      s.style.left = k.x + "%"; s.style.top = k.y + "%";
+      return s;
+    }));
     for (const e of document.querySelectorAll(".so-meditacao")) e.hidden = !c.legendaExtra;
     $("filtros").replaceChildren(...c.filtros.map((g, i) => {
       const grupo = el("div", { className: "filtros" }, ...Object.entries(g).map(([f, [nome]]) => {

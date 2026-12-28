@@ -152,4 +152,49 @@ const colecaoVeiculos = (() => {
   };
 })();
 
-const COLECOES = [colecaoMeditacoes, colecaoVeiculos];
+/* ---------- CARROS DO RANDY ---------- */
+const colecaoRandy = (() => {
+  const fixos = RANDY.filter(v => v.fixo), variaveis = RANDY.filter(v => !v.fixo);
+  const conta = (lista, p) => lista.filter(v => p[v.id]).length;
+  return {
+    chave: "gta6-randy-progress-v1",
+    hash: ["randy", "randy-mapa"],
+    aba: "Carros do Randy",
+    titulo: "Carros do Randy no GTA 6",
+    figura: "carro",
+    arquivo: "progresso-randy-gta6.json",
+    unidade: ["carro", "carros"],
+    concluida: "Lista do Randy concluída",
+    agrupar: 40,
+    marcos: [RANDY_ENTREGA],
+    centro: { x: 74, y: 50 }, // onde o mapa abre
+    itens: RANDY.map(v => ({
+      ...v, selo: "carro", pontos: [{ x: v.x, y: v.y, regiao: v.regiao }],
+      botoes: [["entregue", "Entreguei", "Entreguei: " + v.nome]]
+    })),
+    limpar: b => Object.fromEntries(RANDY.map(v => [v.id, b?.[v.id] === true])),
+    marcar: (p, id) => ({ ...p, [id]: !p[id] }),
+    situacao: (v, p) => p[v.id] ? "completo" : "pendente",
+    preso: () => false,
+    ligado: (v, p) => p[v.id],
+    textoBotao: (v, p, texto) => texto,
+    estado: v => [v.fixo ? "Lugar fixo" : "Local aproximado, pode variar"],
+    resumo: p => ({
+      feito: conta(RANDY, p), total: RANDY.length, texto: "carros entregues ao Randy",
+      barras: [["Lugar fixo", conta(fixos, p), fixos.length], ["Aproximado", conta(variaveis, p), variaveis.length]],
+      nota: "Entregue na Leonida Auto World, em Balsero. Quanto menos batido o carro, melhor o pagamento."
+    }),
+    aviso: () => "",
+    filtros: [{
+      todos: ["Todos", "", () => true],
+      pendentes: ["Faltam", "", (v, p) => !p[v.id]],
+      completos: ["Entregues", "", (v, p) => p[v.id]]
+    }, {
+      tipos: ["Qualquer local", "", () => true],
+      fixos: ["Lugar fixo", "", v => v.fixo],
+      variaveis: ["Local aproximado", "Se o carro não estiver lá, saia da área e volte depois.", v => !v.fixo]
+    }]
+  };
+})();
+
+const COLECOES = [colecaoMeditacoes, colecaoVeiculos, colecaoRandy];

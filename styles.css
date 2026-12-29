@@ -75,6 +75,13 @@ h3{font-size:22px}
 .marcar button[data-acao=perdida][aria-pressed=true]::before{content:""}
 .link{align-self:flex-start;border:0;padding:8px 0;background:none;color:var(--suave);text-decoration:underline;text-underline-offset:4px}
 
+.desenho{padding:14px 12px 8px;border-radius:12px;background:linear-gradient(#34205f,#1a1140)}
+.desenho svg{display:block;width:100%;max-width:300px;margin:auto}
+.painel .desenho svg{max-width:220px}
+.lembra{font-weight:600}
+.ver-fotos{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--roxo);border-radius:12px;color:#fff;font-weight:600;text-decoration:none}
+.ver-fotos:hover{background:var(--card2)}
+
 /* Pinos (também usados como selo do card e na legenda) */
 .pino{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;background:#23264f;color:#fff;font-weight:700;font-style:normal;font-size:17px}
 .pino.parcial{border-color:var(--roxo);background:linear-gradient(90deg,#6b45c9 50%,#23264f 50%)}
@@ -107,6 +114,7 @@ h3{font-size:22px}
 .painel{position:absolute;right:12px;top:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:var(--card);border:1.5px solid var(--linha)}
 .painel h3{outline-offset:2px;flex:1}
 .painel .fechar{width:44px;padding:0;font-size:22px;flex:none}
+.painel .marcar{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 20px;background:var(--card)}
 .legenda{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;color:var(--suave);font-size:15px}
 .legenda span{display:flex;align-items:center;gap:8px}
 .legenda #credito{display:block}
@@ -145,5 +153,6 @@ textarea{font-family:ui-monospace,Consolas,monospace;font-size:16px;resize:verti
   #pinos .pino{width:36px;height:36px;font-size:15px}
   #pinos .pino svg{width:20px}
   .painel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62%;padding:16px;gap:8px}
+  .painel .marcar{bottom:-16px;margin:0 -16px -16px;padding:8px 16px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

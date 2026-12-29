@@ -121,7 +121,7 @@ const colecaoVeiculos = (() => {
     itens: VEICULOS.map(v => {
       const regioes = [...new Set(v.locais.map(l => l[0]))];
       return {
-        ...v, selo: v.tipo, regiao: regioes.join(" ou "),
+        ...v, selo: v.tipo, fotos: true, regiao: regioes.join(" ou "),
         descricao: [v.dica, v.locais.length > 1 ? `Há ${v.locais.length} locais registrados. Se não estiver em um, confira o outro.` : ""].filter(Boolean).join(" "),
         pontos: v.locais.map(([regiao, x, y]) => ({ regiao, x, y })),
         botoes: [["achado", "Encontrei", "Encontrei: " + v.nome]]
@@ -169,7 +169,7 @@ const colecaoRandy = (() => {
     marcos: [RANDY_ENTREGA],
     centro: { x: 74, y: 50 }, // onde o mapa abre
     itens: RANDY.map(v => ({
-      ...v, selo: "carro", pontos: [{ x: v.x, y: v.y, regiao: v.regiao }],
+      ...v, selo: "carro", svg: desenhoCarro(v.desenho), fotos: true, pontos: [{ x: v.x, y: v.y, regiao: v.regiao }],
       botoes: [["entregue", "Entreguei", "Entreguei: " + v.nome]]
     })),
     limpar: b => Object.fromEntries(RANDY.map(v => [v.id, b?.[v.id] === true])),
@@ -182,7 +182,7 @@ const colecaoRandy = (() => {
     resumo: p => ({
       feito: conta(RANDY, p), total: RANDY.length, texto: "carros entregues ao Randy",
       barras: [["Lugar fixo", conta(fixos, p), fixos.length], ["Aproximado", conta(variaveis, p), variaveis.length]],
-      nota: "Entregue na Leonida Auto World, em Balsero. Quanto menos batido o carro, melhor o pagamento."
+      nota: "Entregue na Leonida Auto World, em Balsero. Quanto menos batido o carro, melhor o pagamento. Os desenhos mostram só o formato; a cor no jogo é outra."
     }),
     aviso: () => "",
     filtros: [{

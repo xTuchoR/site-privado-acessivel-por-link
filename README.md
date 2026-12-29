@@ -26,4 +26,5 @@ Troque só o objeto `armazenamento`, no começo de `app.js`, por chamadas à sua
 - Posições: conferidas com os dados do projeto [Lawlietr/gta6-leonida-map](https://github.com/Lawlietr/gta6-leonida-map).
 - Carros e motos: nomes e posições das listas de "Standout Vehicles" de [gta6map.io](https://gta6map.io) e [oplay.cc](https://oplay.cc/gta6/map), via [Lawlietr/gta6-leonida-map](https://github.com/Lawlietr/gta6-leonida-map), conferidos em parte com a [GTA Wiki](https://gta.fandom.com/wiki/Map:GTA_VI_Places_of_Interest). Barcos, aeronaves e bicicletas ficaram de fora.
 - Carros do Randy: nove posições fixas iguais nas três fontes acima. As outras dez são aproximadas, a partir de guias e dos endereços do GTADB (CC BY 4.0).
+- Desenhos dos carros do Randy: feitos para este site, em `desenhos.js`. Para usar um print seu, preencha `foto` em `data-randy.js`.
 - GTA VI e Leonida pertencem à Rockstar Games. Projeto de fã, sem vínculo com a empresa.

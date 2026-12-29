@@ -88,7 +88,11 @@ function conteudo(c, m, noPainel) {
   const cab = el("div", { className: "cab" }, selo, titulo);
   const partes = [cab];
   if (m.imagem) partes.push(el("img", { src: m.imagem, alt: "Local de " + m.nome, loading: "lazy", onerror() { this.remove(); } }));
-  else if (!noPainel && mapaCarregado) partes.push(miniatura(m.pontos[0]));
+  if (m.foto) partes.splice(1, 0, el("img", { src: m.foto, alt: m.nome, loading: "lazy", onerror() { this.remove(); } }));
+  else if (m.svg) partes.splice(1, 0, el("div", { className: "desenho", innerHTML: m.svg }));
+  if (m.lembra) partes.push(el("p", { className: "lembra", textContent: "Parece um " + m.lembra }));
+  if (m.fotos) partes.push(el("a", { className: "ver-fotos", target: "_blank", rel: "noopener", textContent: "Ver fotos",
+    href: "https://www.google.com/search?udm=2&q=" + encodeURIComponent("GTA 6 " + m.nome), ariaLabel: `Ver fotos: ${m.nome} (abre o Google Imagens)` }));
   partes.push(el("p", { className: "regiao", textContent: m.regiao }));
   if (m.descricao) partes.push(el("p", { textContent: m.descricao }));
   const estado = el("p", { className: "estado" });
@@ -382,7 +386,7 @@ if (MAP_CONFIG.imagem) {
     }
     for (const c of COLECOES) for (const [id, card] of c.cards) { // miniaturas
       const m = c.porId.get(id);
-      if (!m.imagem) card.querySelector(".cab").after(miniatura(m.pontos[0]));
+      if (!m.imagem) card.querySelector(".regiao").before(miniatura(m.pontos[0]));
     }
     zoom = 0; iniciarMapa();
     if (selecionado) centralizar(selecionado.m.pontos[selecionado.i]);
